@@ -23,13 +23,14 @@ export const Footer = () => {
 
       <div className="flex flex-col items-center">
         <h1 className="heading lg:max-w-[45vw] font-bold">
-          Ready to take <span className="text-purple">next step </span>
-          for Your business?
+          Open to <span className="text-purple">OJT Opportunities </span>
+          and New Experiences.
         </h1>
 
         <p className="my-5 text-center text-white-200 md:mt-10">
-          Reach out to me today and let&apos;s discuss how I can help your
-          achieve your goals.
+          I'm currently seeking an opportunity to apply my knowledge and gain
+          <br />
+          hands-on experience as an aspiring IT professional. Send Me a Message!
         </p>
 
         <Link
@@ -39,7 +40,7 @@ export const Footer = () => {
           className="md:mt-10"
         >
           <MagicButton
-            title="Let's get in touch"
+            title="Let's Talk Opportunities"
             icon={<FaLocationArrow />}
             position="right"
             asChild
@@ -51,16 +52,16 @@ export const Footer = () => {
         <p className="text-sm font-light md:text-base md:font-normal">
           Copyright &copy; {new Date().getFullYear()}{" "}
           <Link
-            href="https://www.instagram.com/fattahmaulana_"
+            href="https://github.com/zeejojo"
             target="_blank"
             rel="noreferrer noopener"
             className="text-white"
           >
-            Fattah Maulana
-          </Link>{" "}
-          {" "}
-          
+            Czylle Johanne
+          </Link>
+          . All rights reserved.
         </p>
+
 
         <div className="flex items-center gap-6 md:gap-3">
           {socialMedia.map((profile) => (
