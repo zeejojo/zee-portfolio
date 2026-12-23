@@ -10,17 +10,17 @@ export const gridItems = [
   {
     id: 1,
     title: "About Me",
-    description: "I am Maulana Abdul Fattah, a Bachelor's student in Informatics Engineering, continuously learning and developing skills in technology, programming, and design. I have strong personal skills in teamwork, time management, creativity, and responsibility.",
+    description: "I'm Czylle Johanne, an Information Technology student with an interest in web development, application development, and creative design. I enjoy exploring new technologies, turning ideas into functional digital experiences, and continuously improving my skills through hands-on projects. I value creativity, problem-solving, and learning through experience.",
     title2: "Education",
-    description2: "2022 - Present \u00A0\u00A0 Stikubank University, Semarang",
-    description3: "\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0 Informatics Enginnering",
+    description2: "Polytechnic University of the Philippines – Sto. Tomas Campus",
+    description3: "Bachelor of Science in Information Technology",
     className: "lg:col-span-3 md:col-span-3 md:row-span-1",
     imgClassName: "w-full h-full",
     titleClassName: "justify-end",
     img: "/grid.svg",
     spareImg: "",
   },
-  
+
   {
     id: 4,
     title: "Technical Skills",
@@ -32,7 +32,7 @@ export const gridItems = [
     spareImg: "",
   },
 
- 
+
 ] as const;
 
 export const projects = [
@@ -120,97 +120,77 @@ export const testimonials = [
   },
 ] as const;
 
-export const companies = [
-  {
-    id: 1,
-    name: "Photosop",
-    img: "/photoshop.svg",
-    nameImg: "/cloudName.svg",
-  },
-  {
-    id: 2,
-    name: "illustrator",
-    img: "/illustrator.svg",
-    nameImg: "/appName.svg",
-  },
-  {
-    id: 3,
-    name: "Laravel",
-    img: "/laravel.svg",
-    nameImg: "/hostName.svg",
-  },
-  {
-    id: 4,
-    name: "Sql",
-    img: "/mysql.svg",
-    nameImg: "/streamName.svg",
-  },
-  {
-    id: 5,
-    name: "Ts",
-    img: "/three.svg",
-    nameImg: "/dockerName.svg",
-  },
 
-  {
-    id: 6,
-    name: "three",
-    img: "/brandtypescript.svg",
-    nameImg: "/dockerName.svg",
-  },
 
+export const skillCategories = [
   {
-    id: 7,
-    name: "next",
-    img: "/nextjs.svg",
-    nameImg: "/dockerName.svg",
+    category: "Languages",
+    skills: [
+      { name: "HTML5", img: "/html5.svg" },
+      { name: "CSS3", img: "/css3.svg" },
+      { name: "JavaScript", img: "/javascript.svg" },
+      { name: "PHP", img: "/php.svg" },
+      { name: "Python", img: "/python.svg" },
+      { name: "C/C++", img: "/cplusplus.svg" },
+    ],
   },
   {
-    id: 8,
-    name: "next",
-    img: "/blender.svg",
-    nameImg: "/dockerName.svg",
+    category: "Frameworks & Libraries",
+    skills: [
+      { name: "Next.js", img: "/nextjs.svg" },
+      { name: "Tailwind CSS", img: "/tailwind.svg" },
+    ],
   },
   {
-    id: 9,
-    name: "next",
-    img: "/php.svg",
-    nameImg: "/dockerName.svg",
+    category: "Databases",
+    skills: [
+      { name: "MySQL", img: "/mysql.svg" },
+      { name: "phpMyAdmin", img: "/phpmyadmin.svg" },
+    ],
   },
   {
-    id: 10,
-    name: "next",
-    img: "/java.svg",
-    nameImg: "/dockerName.svg",
+    category: "Tools",
+    skills: [
+      { name: "Git", img: "/git.svg" },
+      { name: "GitHub", img: "/github.svg" },
+      { name: "VS Code", img: "/vscode.svg" },
+      { name: "Power BI", img: "/powerbi.svg" },
+      { name: "Figma", img: "/figma.svg" },
+      { name: "Canva", img: "/canva.svg" },
+      { name: "Adobe", img: "/adobe.svg" },
+      { name: "Blender", img: "/blender.svg" },
+    ],
   },
-] as const;
+];
+
+
+
+
 
 
 export const socialMedia = [
   {
-    name: "Instagram",
-    img: "/insta.svg",
-    link: "https://www.instagram.com/fattahmaulana_",
+    id: 1,
+    name: "Facebook",
+    img: "/facebook.svg",
+    link: "https://www.facebook.com/czyllejohanne",
   },
   {
+    id: 2,
     name: "LinkedIn",
     img: "/link.svg",
-    link: "https://www.linkedin.com/in/maulanaabdulfattah",
+    link: "https://www.linkedin.com/in/czyllejohannemagpantay",
   },
   {
+    id: 3,
     name: "GitHub",
     img: "/git.svg",
-    link: "https://github.com/fattahmaulana",
+    link: "https://github.com/zeejojo",
   },
   {
-    name: "Behance",
-    img: "/behance.svg",
-    link: "https://www.behance.net/fattahmaulana",
+    id: 4,
+    name: "Email",
+    img: "/email.svg",
+    link: "mailto:smczyllejohanne@gmail.com",
   },
-  
 ] as const;
-
-export const techStack = {
-  stack1: ["React.js", "Next.js", "Typescript"],
-  stack2: ["Vue.js", "AWS", "MongoDB"],
-} as const;

@@ -9,9 +9,12 @@ import './global.css'; // Impor CSS global
 
 // Data untuk marquee items
 const marqueeItems = [
-  { text: " Experience & Projects ", img: "/images/image1.png" },
-  { text: " Creative Works ", img: "/images/image1.png" },
-  { text: " Experience & Projects ", img: "/images/image1.png" }
+  { text: "SELECTED WORKS ✳ " },
+  { text: "BUILT THROUGH LEARNING ✦ " },
+  { text: "IDEAS INTO APPLICATIONS ◈ " },
+  { text: "CODE. CREATE. INNOVATE. ✳ " },
+  { text: "UNIVERSITY PROJECTS ✧ " },
+  { text: "EXPERIMENTS & EXPLORATIONS ⊹ " },
 ];
 
 const CardSection: React.FC = () => {
@@ -101,24 +104,15 @@ const CardSection: React.FC = () => {
   }, []);
 
   // Fungsi untuk menghasilkan marquee items secara dinamis
-  const generateMarqueeItems = () => {
-    return [...Array(3)].map((_, i) => (
-      <div className={styles.marqueeContent} key={i}>
-        {marqueeItems.map((item, index) => (
-          <React.Fragment key={`${i}-${index}`}>
-            <span>{item.text}</span>
-            <Image
-              src={item.img}
-              alt="Gambar Marquee"
-              width={50}
-              height={50}
-              style={{ objectFit: 'contain' }}
-            />
-          </React.Fragment>
-        ))}
-      </div>
-    ));
-  };
+ const generateMarqueeItems = () => {
+  return [...Array(3)].map((_, i) => (
+    <div className={styles.marqueeContent} key={i}>
+      {marqueeItems.map((item, index) => (
+        <span key={`${i}-${index}`}>{item.text}</span>
+      ))}
+    </div>
+  ));
+};
 
   return (
     <div>

@@ -3,9 +3,13 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { IoCopyOutline } from "react-icons/io5";
-import Lottie from "react-lottie";
+import dynamic from "next/dynamic";
 
-import { companies } from "@/data";
+const Lottie = dynamic(() => import("react-lottie"), {
+  ssr: false,
+});
+
+import { skillCategories } from "@/data";
 import { socialMedia } from "@/data";
 import Link from "next/link";
 import { links } from "@/config";
@@ -144,7 +148,7 @@ export const BentoGridItem = ({
             {description2}
           </div>
 
-          <div className="z-10 font-sans text-sm font-light text-[#c1c2d3] md:text-xs lg:text-base whitespace-pre-line ml-10">
+          <div className="z-10 font-sans text-sm font-light text-[#c1c2d3] md:text-xs lg:text-base whitespace-pre-line">
             {description3}
           </div>
           
@@ -169,20 +173,39 @@ export const BentoGridItem = ({
               ))}
           </div>
 
-          <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-4 mt-3">
-  {id === 4 &&
-    companies.map(({ id, img, name }) => (
-      <div key={id} className="flex justify-center">
-        <Image
-          height={29}
-          width={43}
-          src={img}
-          alt={`${name}'s logo`}
-          className="w-10 sm:w-12 md:w-14 invert"
-        />
+        
+
+{id === 4 && (
+  <div className="flex flex-col gap-6 mt-5">
+    {skillCategories.map((group) => (
+      <div key={group.category} className="flex flex-col gap-3">
+        <h3 className="text-sm font-bold text-white">
+          {group.category}
+        </h3>
+
+        <div className="flex flex-wrap items-center gap-5">
+          {group.skills.map((skill) => (
+            <div
+              key={skill.name}
+              className="flex items-center justify-center"
+              title={skill.name}
+            >
+              <Image
+                src={skill.img}
+                alt={skill.name}
+                width={36}
+                height={36}
+                className="h-9 w-9 object-contain"
+              />
+            </div>
+          ))}
+        </div>
       </div>
     ))}
-</div>
+  </div>
+)}
+
+
 
 
 

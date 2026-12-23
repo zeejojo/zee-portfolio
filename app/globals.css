@@ -70,9 +70,12 @@
   * {
     @apply !scroll-smooth border-border;
   }
+
   body {
-    @apply bg-background text-foreground;
+    background-color: #231815;
+    @apply text-foreground;
   }
+
   button {
     @apply active:outline-none;
   }
