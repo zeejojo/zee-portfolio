@@ -15,7 +15,12 @@ export const viewport: Viewport = {
   colorScheme: "dark",
 };
 
-export const metadata: Metadata = siteConfig;
+export const metadata: Metadata = {
+  ...siteConfig,
+  icons: {
+    icon: "/icon.svg",
+  },
+};
 
 const RootLayout = ({ children }: Readonly<PropsWithChildren>) => {
   return (
