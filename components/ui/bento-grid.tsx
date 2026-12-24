@@ -30,7 +30,7 @@ export const BentoGrid = ({
   return (
     <div
       className={cn(
-        "mx-auto grid max-w-7xl grid-cols-1 gap-8 md:grid-cols-5",
+        "mx-auto grid max-w-7xl grid-cols-1 gap-8 md:grid-cols-6",
         className
       )}
     >
@@ -93,7 +93,7 @@ export const BentoGridItem = ({
           "linear-gradient(90deg, rgba(4,7,29,1) 0%, rgba(12,14,35,1) 100%)",
       }}
     >
-      <div className={cn("h-full", id === 6 && "flex justify-center")}>
+      <div className={cn(id === 6 && "flex justify-center")}>
         <div className="absolute h-full w-full">
           {img && (
             <Image
@@ -127,34 +127,42 @@ export const BentoGridItem = ({
 
         <div
           className={cn(
-            "relative flex min-h-40 flex-col p-5 px-5 transition duration-200 group-hover/bento:translate-x-2 md:h-full lg:p-10",
+            "relative flex min-h-40 flex-col p-5 px-5 transition duration-200 group-hover/bento:translate-x-2 lg:p-8",
             titleClassName
           )}
         >
-          
+
           <div className="z-10 max-w-96 font-sans text-lg font-bold lg:text-3xl">
             {title}
           </div>
 
-          <div className="z-10 font-sans text-sm font-semibold text-[#c1c2d3] md:text-xs lg:text-base">
-            {description}
-          </div>
+          {description && (
+            <div className="z-10 font-sans text-sm font-semibold text-[#c1c2d3] md:text-xs lg:text-base leading-relaxed">
+              {description}
+            </div>
+          )}
 
-          <div className="z-10 max-w-96 font-sans text-lg font-bold lg:text-3xl mt-3">
-            {title2}
-          </div>
+          {title2 && (
+            <div className="z-10 max-w-96 font-sans text-lg font-bold lg:text-3xl mt-6">
+              {title2}
+            </div>
+          )}
 
-          <div className="z-10 font-sans text-sm font-semibold text-[#c1c2d3] md:text-xs lg:text-base whitespace-pre-line">
-            {description2}
-          </div>
+          {description2 && (
+            <div className="z-10 font-sans text-sm font-semibold text-[#c1c2d3] md:text-xs lg:text-base whitespace-pre-line mt-2 leading-relaxed">
+              {description2}
+            </div>
+          )}
 
-          <div className="z-10 font-sans text-sm font-light text-[#c1c2d3] md:text-xs lg:text-base whitespace-pre-line">
-            {description3}
-          </div>
-          
-          <div className="flex items-center gap-6 md:gap-3 mt-6">
-            {id !== 4 &&
-              socialMedia.map((profile) => (
+          {description3 && (
+            <div className="z-10 font-sans text-sm font-light text-[#c1c2d3] md:text-xs lg:text-base whitespace-pre-line mt-1 leading-relaxed">
+              {description3}
+            </div>
+          )}
+
+          {id !== 4 && (
+            <div className="flex items-center gap-6 md:gap-3 mt-8">
+              {socialMedia.map((profile) => (
                 <Link
                   key={profile.name}
                   href={profile.link}
@@ -171,39 +179,40 @@ export const BentoGridItem = ({
                   />
                 </Link>
               ))}
-          </div>
-
-        
-
-{id === 4 && (
-  <div className="flex flex-col gap-6 mt-5">
-    {skillCategories.map((group) => (
-      <div key={group.category} className="flex flex-col gap-3">
-        <h3 className="text-sm font-bold text-white">
-          {group.category}
-        </h3>
-
-        <div className="flex flex-wrap items-center gap-5">
-          {group.skills.map((skill) => (
-            <div
-              key={skill.name}
-              className="flex items-center justify-center"
-              title={skill.name}
-            >
-              <Image
-                src={skill.img}
-                alt={skill.name}
-                width={36}
-                height={36}
-                className="h-9 w-9 object-contain"
-              />
             </div>
-          ))}
-        </div>
-      </div>
-    ))}
-  </div>
-)}
+          )}
+
+
+
+          {id === 4 && (
+            <div className="flex flex-col gap-4 mt-4">
+              {skillCategories.map((group) => (
+                <div key={group.category} className="flex flex-col gap-2">
+                  <h3 className="text-sm font-bold text-white">
+                    {group.category}
+                  </h3>
+
+                  <div className="flex flex-wrap items-center gap-4">
+                    {group.skills.map((skill) => (
+                      <div
+                        key={skill.name}
+                        className="flex items-center justify-center"
+                        title={skill.name}
+                      >
+                        <Image
+                          src={skill.img}
+                          alt={skill.name}
+                          width={36}
+                          height={36}
+                          className="h-9 w-9 object-contain"
+                        />
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
 
 
 
