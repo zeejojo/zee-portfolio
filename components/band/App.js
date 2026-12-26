@@ -12,8 +12,9 @@ extend({ MeshLineGeometry, MeshLineMaterial });
 
 // Path lokal
 const GLTF_PATH = '/assets/card.glb';
-const TEXTURE_PATH = '/assets/band.png';
+const TEXTURE_PATH = '/assets/lanyard.png';
 const IMAGE_PATH = '/assets/port.png';
+const CARD_TEXTURE_PATH = '/assets/czylle-id-texture.png';
 
 useGLTF.preload(GLTF_PATH);
 useTexture.preload(TEXTURE_PATH);
@@ -44,25 +45,28 @@ function Band({ maxSpeed = 50, minSpeed = 10 }) {
   const segmentProps = { type: 'dynamic', canSleep: true, colliders: false, angularDamping: 4, linearDamping: 4 };
   const { nodes, materials } = useGLTF(GLTF_PATH);
   const texture = useTexture(TEXTURE_PATH);
+  const cardTexture = useTexture(CARD_TEXTURE_PATH);
+  cardTexture.flipY = false;
+  cardTexture.colorSpace = THREE.SRGBColorSpace;
   const { width, height } = useThree((state) => state.size);
   const [curve] = useState(() => new THREE.CatmullRomCurve3([new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()]));
   const [dragged, drag] = useState(false);
   const [hovered, hover] = useState(false);
-  
+
   // Deteksi mobile berdasarkan lebar layar
   const isMobile = width < 768;
-  
+
   // Posisi responsif untuk card - DIPERBAIKI SINTAKS
   const cardPosition = isMobile ? [4, 5, 0] : [3, 4, 0];
   const initialJointPositions = isMobile ? [
-    [0.3, 0, 0], 
-    [0.6, 0, 0], 
-    [0.9, 0, 0], 
+    [0.3, 0, 0],
+    [0.6, 0, 0],
+    [0.9, 0, 0],
     [1.2, 0, 0]
   ] : [
-    [3.5, 0, 0], 
-    [4, 0, 0], 
-    [4.5, 0, 0], 
+    [3.5, 0, 0],
+    [4, 0, 0],
+    [4.5, 0, 0],
     [5, 0, 0]
   ];
 
@@ -73,10 +77,11 @@ function Band({ maxSpeed = 50, minSpeed = 10 }) {
 
   useEffect(() => {
     if (typeof window !== "undefined") {
-    if (hovered) {
-      document.body.style.cursor = dragged ? 'grabbing' : 'grab';
-      return () => void (document.body.style.cursor = 'auto');
-    }}
+      if (hovered) {
+        document.body.style.cursor = dragged ? 'grabbing' : 'grab';
+        return () => void (document.body.style.cursor = 'auto');
+      }
+    }
   }, [hovered, dragged]);
 
   useFrame((state, delta) => {
@@ -130,7 +135,14 @@ function Band({ maxSpeed = 50, minSpeed = 10 }) {
             onPointerUp={(e) => (e.target.releasePointerCapture(e.pointerId), drag(false))}
             onPointerDown={(e) => (e.target.setPointerCapture(e.pointerId), drag(new THREE.Vector3().copy(e.point).sub(vec.copy(card.current.translation()))))}>
             <mesh geometry={nodes.card.geometry}>
-              <meshPhysicalMaterial map={materials.base.map} map-anisotropy={16} clearcoat={1} clearcoatRoughness={0.15} roughness={0.3} metalness={0.5} />
+              <meshPhysicalMaterial
+  map={cardTexture}
+  map-anisotropy={16}
+  clearcoat={1}
+  clearcoatRoughness={0.15}
+  roughness={0.3}
+  metalness={0.5}
+/>
             </mesh>
             <mesh geometry={nodes.clip.geometry} material={materials.metal} material-roughness={0.3} />
             <mesh geometry={nodes.clamp.geometry} material={materials.metal} />
@@ -141,7 +153,7 @@ function Band({ maxSpeed = 50, minSpeed = 10 }) {
         <meshLineGeometry />
         <meshLineMaterial color="white" depthTest={false} resolution={[width, height]} useMap map={texture} repeat={[-3, 1]} lineWidth={1} />
       </mesh>
-      
+
       {/* Image portofolio - hanya tampil di desktop */}
       {!isMobile && (
         <Image url={IMAGE_PATH} position={[0, 0, -2]} scale={[10, 1, 2]} />

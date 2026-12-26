@@ -1,13 +1,13 @@
-"use client"; // Wajib untuk menggunakan useEffect
+"use client";
 import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import ScrollTrigger from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
-import Image from 'next/image'; // Gunakan <Image /> untuk optimasi gambar
-import styles from './CardSection.module.css'; // Impor CSS Module
-import './global.css'; // Impor CSS global
+import Image from 'next/image';
+import styles from './CardSection.module.css';
+import './global.css';
 
-// Data untuk marquee items
+// Data para sa marquee items
 const marqueeItems = [
   { text: "SELECTED WORKS ✳ " },
   { text: "BUILT THROUGH LEARNING ✦ " },
@@ -22,21 +22,26 @@ const CardSection: React.FC = () => {
 
   useEffect(() => {
     if (typeof window !== 'undefined') {
-      // Inisialisasi GSAP dan ScrollTrigger
+      // Initialize GSAP and ScrollTrigger
       gsap.registerPlugin(ScrollTrigger);
 
-      // Smooth scroll dengan Lenis
+      // Smooth scrolling with Lenis
       const lenis = new Lenis();
       lenis.on('scroll', ScrollTrigger.update);
-      gsap.ticker.add((time: number) => {
+
+      const tickerCallback = (time: number) => {
         lenis.raf(time * 1000);
-      });
+      };
+
+      gsap.ticker.add(tickerCallback);
       gsap.ticker.lagSmoothing(0);
 
       const cards = cardsRef.current;
       const totalScrollHeight = window.innerHeight * 3;
-      const positions = [14, 38, 62, 86];
-      const rotations = [-15, -7.5, 7.5, 15];
+
+      // Positions for 3 cards
+      const positions = [20, 50, 80];
+      const rotations = [-12, 0, 12];
 
       // Pin cards section
       ScrollTrigger.create({
@@ -51,7 +56,7 @@ const CardSection: React.FC = () => {
       cards.forEach((card, index) => {
         gsap.to(card, {
           left: `${positions[index]}%`,
-          rotation: `${rotations[index]}`,
+          rotation: rotations[index],
           ease: 'none',
           scrollTrigger: {
             trigger: `.${styles.cards}`,
@@ -65,8 +70,13 @@ const CardSection: React.FC = () => {
 
       // Rotate and flip cards with staggered effect
       cards.forEach((card, index) => {
-        const frontEl = card.querySelector(`.${styles.flipCardFront}`) as HTMLElement;
-        const backEl = card.querySelector(`.${styles.flipCardBack}`) as HTMLElement;
+        const frontEl = card.querySelector(
+          `.${styles.flipCardFront}`
+        ) as HTMLElement;
+
+        const backEl = card.querySelector(
+          `.${styles.flipCardBack}`
+        ) as HTMLElement;
 
         const staggerOffset = index * 0.05;
         const startOffset = 1 / 3 + staggerOffset;
@@ -80,22 +90,28 @@ const CardSection: React.FC = () => {
           id: `rotate-flip-${index}`,
           onUpdate: (self) => {
             const progress = self.progress;
+
             if (progress >= startOffset && progress <= endOffset) {
-              const animationProgress = (progress - startOffset) / (1 / 3);
+              const animationProgress =
+                (progress - startOffset) / (1 / 3);
+
               const frontRotation = -180 * animationProgress;
               const backRotation = 180 - 180 * animationProgress;
-              const cardRotation = rotations[index] * (1 - animationProgress);
+              const cardRotation =
+                rotations[index] * (1 - animationProgress);
 
               if (frontEl && backEl) {
                 frontEl.style.transform = `rotateY(${frontRotation}deg)`;
                 backEl.style.transform = `rotateY(${backRotation}deg)`;
-                card.style.transform = `translate(-50%, -50%) rotate(${cardRotation}deg)`;
+                card.style.transform =
+                  `translate(-50%, -50%) rotate(${cardRotation}deg)`;
               }
             }
           },
-        });
-      });
-    }
+              });
+    });
+
+  }
 
     // Cleanup
     return () => {
@@ -103,49 +119,50 @@ const CardSection: React.FC = () => {
     };
   }, []);
 
-  // Fungsi untuk menghasilkan marquee items secara dinamis
- const generateMarqueeItems = () => {
-  return [...Array(3)].map((_, i) => (
-    <div className={styles.marqueeContent} key={i}>
-      {marqueeItems.map((item, index) => (
-        <span key={`${i}-${index}`}>{item.text}</span>
-      ))}
-    </div>
-  ));
-};
+  // Generate marquee items
+  const generateMarqueeItems = () => {
+    return [...Array(3)].map((_, i) => (
+      <div className={styles.marqueeContent} key={i}>
+        {marqueeItems.map((item, index) => (
+          <span key={`${i}-${index}`}>{item.text}</span>
+        ))}
+      </div>
+    ));
+  };
 
   return (
     <div>
       {/* Cards Section */}
       <section className={styles.cards}>
-        {[1, 2, 3, 4].map((id) => (
+        {[1, 3, 4].map((id, index) => (
           <div
             key={id}
             className={styles.card}
             id={`card-${id}`}
             ref={(el) => {
-              if (el) cardsRef.current[id - 1] = el;
+              if (el) cardsRef.current[index] = el;
             }}
           >
             <div className={styles.cardWrapper}>
               <div className={styles.flipCardInner}>
+
                 {/* Front Side */}
                 <div className={styles.flipCardFront}>
                   <Image
-                    src={`/images/img${id === 1 ? '10' : id === 2 ? '10' : id === 3 ? '10' : '10'}.jpg`}
-                    alt="Deskripsi Gambar Depan"
-                    width={500}
-                    height={300}
-                    layout="responsive"
+                    src="/images/card-back.png"
+                    alt="Blue floral decorative design"
+                    width={510}
+                    height={802}
+                    className={styles.fullImg}
                   />
                 </div>
 
                 {/* Back Side */}
                 <div className={styles.flipCardBack}>
-                  {id === 1 || id === 2 ? (
+                  {id === 1 ? (
                     <Image
-                      src={`/images/img${id === 1 ? '15' : '16'}.gif`}
-                      alt="Logo Gambar Belakang"
+                      src="/images/img15.gif"
+                      alt="Card 1 design"
                       width={100}
                       height={100}
                       className={styles.cardLogo}
@@ -153,13 +170,14 @@ const CardSection: React.FC = () => {
                   ) : (
                     <Image
                       src={`/images/img${id === 3 ? '17' : '18'}.gif`}
-                      alt="Deskripsi Gambar Penuh"
+                      alt="Card design"
                       width={500}
                       height={300}
                       className={styles.fullImg}
                     />
                   )}
                 </div>
+
               </div>
             </div>
           </div>

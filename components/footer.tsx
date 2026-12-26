@@ -28,7 +28,7 @@ export const Footer = () => {
         </h1>
 
         <p className="my-5 text-center text-white-200 md:mt-10">
-          I'm currently seeking an opportunity to apply my knowledge and gain
+          I&#39;m currently seeking an opportunity to apply my knowledge and gain
           <br />
           hands-on experience as an aspiring IT professional. Send Me a Message!
         </p>
@@ -40,7 +40,7 @@ export const Footer = () => {
           className="md:mt-10"
         >
           <MagicButton
-            title="Let's Talk Opportunities"
+            title="Let&#39;s Talk Opportunities"
             icon={<FaLocationArrow />}
             position="right"
             asChild
